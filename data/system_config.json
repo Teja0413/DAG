@@ -1,0 +1,77 @@
+{
+    "nodes": [
+        {
+            "id": "api_gateway",
+            "name": "API Gateway",
+            "url": "http://localhost:8000/health"
+        },
+        {
+            "id": "auth_service",
+            "name": "Auth Service",
+            "url": "http://localhost:8001/health"
+        },
+        {
+            "id": "user_service",
+            "name": "User Service",
+            "url": "http://localhost:8002/health"
+        },
+        {
+            "id": "order_service",
+            "name": "Order Service",
+            "url": "http://localhost:8003/health"
+        },
+        {
+            "id": "database",
+            "name": "Database",
+            "url": "http://localhost:5432/health"
+        },
+        {
+            "id": "cache",
+            "name": "Cache",
+            "url": "http://localhost:6379/health"
+        },
+        {
+            "id": "message_queue",
+            "name": "Message Queue",
+            "url": "http://localhost:5672/health"
+        }
+    ],
+    "edges": [
+        {
+            "from": "api_gateway",
+            "to": "auth_service"
+        },
+        {
+            "from": "api_gateway",
+            "to": "user_service"
+        },
+        {
+            "from": "api_gateway",
+            "to": "order_service"
+        },
+        {
+            "from": "auth_service",
+            "to": "database"
+        },
+        {
+            "from": "user_service",
+            "to": "database"
+        },
+        {
+            "from": "user_service",
+            "to": "cache"
+        },
+        {
+            "from": "order_service",
+            "to": "database"
+        },
+        {
+            "from": "order_service",
+            "to": "message_queue"
+        },
+        {
+            "from": "cache",
+            "to": "message_queue"
+        }
+    ]
+}
